@@ -140,7 +140,7 @@ export interface SiteLink {
 /**
  * 외부 링크. 그룹별로 표시 위치가 정해져 있습니다.
  *  Contact 페이지 : business / follow / support
- *  About 페이지   : listen / sheet / blog
+ *  About 페이지   : listen / sheet / blog / support
  */
 export const LINKS: Record<'business' | 'follow' | 'support' | 'listen' | 'sheet' | 'blog', SiteLink[]> = {
   business: [
@@ -152,7 +152,8 @@ export const LINKS: Record<'business' | 'follow' | 'support' | 'listen' | 'sheet
     { label: 'TikTok', url: 'https://www.tiktok.com/@unluxiddream' },
   ],
   support: [
-    { label: 'Ko-fi', url: 'https://ko-fi.com/unluxiddream', desc: { ko: '창작 활동 후원하기', en: 'Support my work', jp: '創作活動を応援する', cn: '支持我的创作' } },
+    { label: 'PayPal.me', url: 'https://www.paypal.com/paypalme/unluxiddream' },
+    { label: 'Ko-fi', url: 'https://ko-fi.com/unluxiddream' },
   ],
   listen: [
     { label: 'YouTube Music', url: 'https://music.youtube.com/channel/UCo8lZZwU2PbEnIBAfWScJcQ' },
@@ -175,7 +176,7 @@ export const LINKS: Record<'business' | 'follow' | 'support' | 'listen' | 'sheet
   ],
   blog: [
     { label: 'Naver Blog', url: 'https://blog.naver.com/unluxiddream', desc: { ko: '작업 노트 · 커버곡 노트 · 팁 아카이브', en: 'Work notes, cover notes & tips (Korean)', jp: '制作ノート・カバー曲ノート・Tips（韓国語）', cn: '创作笔记 · 翻唱笔记 · 技巧（韩语）' } },
-    { label: 'Ameba Blog', url: 'https://ameblo.jp/unluxiddream', desc: { ko: '일본어 음악 소식', en: 'Music news (Japanese)', jp: '音楽のお知らせ（日本語）', cn: '音乐资讯（日语）' } },
+    { label: 'Ameba Blog', url: 'https://ameblo.jp/unluxiddream', desc: { ko: '작업 노트(일본어)', en: 'Work notes (Japanese)', jp: '制作ノート（日本語）', cn: '创作笔记（日语）' } },
   ],
 };
 
