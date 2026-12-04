@@ -80,6 +80,27 @@ const L = data.labels;
       {data.education.map((e) => <p class="about-p">{e}</p>)}
     </section>
 
+    {data.awards.length > 0 && (
+      <section class="about-sec">
+        <h2 class="about-h">{L.awards}</h2>
+        <ol class="timeline">
+          {data.awards.map((r) => {
+            const href = workHref(r.workId);
+            return (
+            <li>
+              <span class="tl-year">{r.year}</span>
+              <span class="tl-body">
+                {href ? <a class="tl-title tl-link" href={href}>{r.title}</a> : <span class="tl-title">{r.title}</span>}
+                <span class:list={['tl-format', { 'tl-format--hl': r.highlight }]}>{r.award}</span>
+                {r.note && <span class="tl-note">{r.note}</span>}
+              </span>
+            </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
     <section class="about-sec">
       <h2 class="about-h">{L.discography}</h2>
       <ol class="timeline">

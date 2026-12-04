@@ -11,6 +11,7 @@ export interface AboutData {
   labels: {
     fields: string;
     education: string;
+    awards: string;
     discography: string;
     projects: string;
     activities: string;
@@ -22,6 +23,8 @@ export interface AboutData {
   /** to = 클릭 시 이동할 사이트 내부 경로 (예: 'music/?filter=vocal' → Music & Audio의 「보컬」 필터가 켜진 상태) */
   fields: { label: string; to?: string }[];
   education: string[];
+  /** 수상. title = 작품명(workId 가 있으면 그 작업물 페이지로 연결), award = 상 이름(배지), note = 대회명 · 부문 · 역할, highlight = 상 배지를 강조색으로 표시 (대상 등) */
+  awards: { year: string; title: string; award: string; note?: string; workId?: string; highlight?: boolean }[];
   /** workId = Works 폴더의 작품 id(파일명). 있으면 제목이 그 작업물 페이지로 연결됩니다.
    *  title 에 '{title}' 을 쓰면 그 작품 md 의 현재 언어 제목(title_kr/en/jp/cn)이 자동으로 들어갑니다. */
   discography: { year: string; title: string; format: string; note?: string; workId?: string }[];
