@@ -219,4 +219,5 @@ export const NEWS_TYPES: { key: string; value: string; label: string }[] = [
   { key: 'info', value: 'Info', label: 'INFO' },
   { key: 'release', value: 'Release', label: 'RELEASE' },
   { key: 'live', value: 'LiveEvent', label: 'LIVE&EVENT' },
+  { key: 'award', value: 'Award', label: 'AWARD' },
 ];

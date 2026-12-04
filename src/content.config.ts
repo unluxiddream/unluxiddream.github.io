@@ -100,7 +100,7 @@ const news = defineCollection({
       .union([z.number(), z.string(), z.null()])
       .optional()
       .transform((v) => (v === null || v === undefined || String(v).trim() === '' || Number.isNaN(Number(v)) ? undefined : Number(v))),
-    /** Info / Release / LiveEvent (src/config/site.ts 의 NEWS_TYPES) */
+    /** Info / Release / LiveEvent / Award (src/config/site.ts 의 NEWS_TYPES) */
     news_type: strList,
     cover: coverStr,
     youtube_link: optStr,

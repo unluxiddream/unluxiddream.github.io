@@ -3,9 +3,9 @@ aliases:
 title: 상명대학교 2026 문예인의 밤 '만개' 전시 안내
 subtitle:
 title_kr: 상명대학교 2026 문예인의 밤 '만개' 전시 안내
-title_en:
-title_jp:
-title_cn:
+title_en: Sangmyung University 2026 Culture & Arts Night 'Full Bloom' Exhibition Notice
+title_jp: 祥明大学 2026 文芸人の夜「満開」展示のお知らせ
+title_cn: 祥明大学 2026 文艺人之夜「盛开」展览通知
 featured: false
 creation_date: "20261117000000"
 release_date: "20260928"
