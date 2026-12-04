@@ -6,7 +6,7 @@ title_kr: 옵시디언 커뮤니티 플러그인 'Script View'
 title_en: Obsidian Community Plugin 'Script View'
 title_jp:
 title_cn:
-featured: true
+featured: false
 creation_date: "20261108021800"
 release_date: "20261022"
 categories:

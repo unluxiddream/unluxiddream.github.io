@@ -6,7 +6,7 @@ title_kr: unluxidTOOLS 음악 제작자를 위한 청감 훈련 & 실무 도구
 title_en: unluxidTOOLS Ear Training & Studio Utilities for Music Producers
 title_jp: unluxidTOOLS 音楽制作者のための聴覚トレーニング & 制作ツール
 title_cn: unluxidTOOLS 面向音乐制作人的练耳训练与制作工具
-featured: false
+featured: true
 creation_date: "20261127152927"
 release_date: "20261127"
 categories:
