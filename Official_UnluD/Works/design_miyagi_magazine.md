@@ -6,7 +6,7 @@ title_kr: 미야기, 다시 피어나다
 title_en: Miyagi, Blooming Again
 title_jp: 宮城、再び咲く
 title_cn: 宫城，再次绽放
-featured: false
+featured: true
 creation_date: "20261205000000"
 release_date: "20260821"
 categories:
