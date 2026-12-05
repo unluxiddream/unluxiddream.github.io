@@ -76,6 +76,9 @@ const works = defineCollection({
     /** 개발물: 소스 저장소 (상세 페이지 「GitHub에서 보기」 버튼) */
     github_url: optStr,
     cover: coverStr,
+    /** 커버 자르기 기준점 (비우면 중앙). left / right / top / bottom / center 또는 30% 50% 형식.
+     *  cover_focus_<필터 key> (예: cover_focus_illust, cover_focus_calli) 는 그 필터 하나만 켜졌을 때 우선 적용 */
+    cover_focus: optStr,
   }),
 });
 

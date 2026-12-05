@@ -41,7 +41,7 @@ const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.d
       <div class="work-cover">
         <div class="work-media">
           {work.cover ? (
-            <img src={work.cover} alt="" data-fb={work.coverFromYoutube ? ytFallback : undefined} onload={work.coverFromYoutube ? ytHandler : undefined} />
+            <img src={work.cover} alt="" style={work.focus.base ? `object-position:${work.focus.base}` : undefined} data-fb={work.coverFromYoutube ? ytFallback : undefined} onload={work.coverFromYoutube ? ytHandler : undefined} />
           ) : (
             <span class="card-placeholder"><img src={withBase('favicon.svg')} alt="" /></span>
           )}

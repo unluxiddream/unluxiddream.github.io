@@ -29,7 +29,7 @@ roles:
   - 사보
 youtube_link: https://youtu.be/htGDeLTKNI8?si=YhxZ3T99RiOzVsPJ
 streaming_url: https://push.fm/fl/shinhwafororchestra
-cover: https://push.fm/fl/shinhwafororchestra
+cover: https://youtu.be/L7tmKsuCxoQ?si=CTwS-0a1nD3j23pO
 genres: Orchestra
 sheet_url: https://www.mymusic5.com/ko/unluxiddream/350237
 ---

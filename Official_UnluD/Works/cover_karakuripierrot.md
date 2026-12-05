@@ -28,6 +28,7 @@ vocal_tone:
   - Mid
 vocal_voice:
   - Chest
+cover_focus: right
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/XIdeevwkT20?si=AqU1Ru49XEkDkAxn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

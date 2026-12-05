@@ -20,6 +20,7 @@ streaming_url:
 sheet_url:
 cover:
 genres: K-Independent
+cover_focus: 90%
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/_o4P7fCUfsI?si=8ztXi2rgo5T0QHXj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

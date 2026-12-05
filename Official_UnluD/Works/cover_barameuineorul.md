@@ -31,6 +31,7 @@ vocal_tone:
   - Mid
 vocal_voice:
   - Chest
+cover_focus: right
 ---
 
 ## Music Video

@@ -28,7 +28,7 @@ roles:
 youtube_link: https://youtu.be/jz6Ov_x5z9w?si=PKFXMr3QD0Iu6G0V
 streaming_url: https://push.fm/fl/1000forest
 sheet_url:
-cover: https://push.fm/fl/1000forest
+cover: https://youtu.be/4Nn_8Tt_udc?si=CHYqmVSJWfbUCGM_
 genres: New Age
 ---
 

@@ -29,6 +29,7 @@ youtube_link: https://www.youtube.com/watch?si=gPt2t3Az89rvGnU3&v=ljTOyO400og&fe
 streaming_url: https://push.fm/fl/formysunlight
 cover: https://push.fm/fl/formysunlight
 genres: Classical
+cover_focus: left
 ---
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ljTOyO400og?si=njug3UAVeEiRXHiz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

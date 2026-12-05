@@ -20,6 +20,7 @@ streaming_url:
 sheet_url:
 cover:
 genres: J-POP
+cover_focus: 7%
 ---
 
 ## 2025.08.27

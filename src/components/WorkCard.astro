@@ -34,6 +34,10 @@ const search = searchable
 const same = (a: string, b: string) => a.trim().normalize() === b.trim().normalize();
 
 const ytFallback = work.coverFallback ?? '';
+// 커버 자르기 기준점: 기본값은 style 로, 필터별 값은 data-focus-<key> 로 두고 FilterBar 가 바꿔 끼움
+const focusAttrs = tab
+  ? Object.fromEntries(Object.entries(work.focus.byFilter).filter(([k]) => filterKeysFor(work, tab).includes(k)).map(([k, v]) => [`data-focus-${k}`, v]))
+  : {};
 // maxresdefault 가 없는 영상은 YouTube가 120px짜리 회색 이미지를 주므로 hqdefault로 교체
 const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.dataset.fb;this.dataset.fb='';this.classList.add('is-hq')}`;
 ---
@@ -53,6 +57,9 @@ const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.d
         <img
           src={work.cover}
           alt=""
+          style={work.focus.base ? `object-position:${work.focus.base}` : undefined}
+          data-focus={Object.keys(focusAttrs).length ? (work.focus.base ?? '') : undefined}
+          {...focusAttrs}
           loading="lazy"
           decoding="async"
           data-fb={work.coverFromYoutube ? ytFallback : undefined}

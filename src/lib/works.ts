@@ -31,6 +31,37 @@ export interface Work {
   vocalVoices: VocalAttr[];
   tabs: Tab[];
   href: string;
+  /** 커버 자르기 기준점 (CSS object-position). base = cover_focus, byFilter = cover_focus_<필터 key> */
+  focus: { base?: string; byFilter: Record<string, string> };
+}
+
+const FOCUS_WORDS = new Set(['left', 'right', 'top', 'bottom', 'center']);
+/**
+ * cover_focus 값 정리. 단어(left · right · top · bottom · center, 두 개 조합 가능) 또는
+ * 퍼센트(30% · 30% 50%, % 생략 가능)만 받고, 그 외 값은 무시합니다(→ 중앙).
+ */
+export function parseFocus(v: unknown): string | undefined {
+  if (v === null || v === undefined) return undefined;
+  const parts = String(v).trim().toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (parts.length === 0 || parts.length > 2) return undefined;
+  const out: string[] = [];
+  for (const p of parts) {
+    if (FOCUS_WORDS.has(p)) out.push(p);
+    else if (/^-?\d+(\.\d+)?%?$/.test(p)) out.push(p.endsWith('%') ? p : `${p}%`);
+    else return undefined;
+  }
+  return out.join(' ');
+}
+
+function focusOf(d: Record<string, unknown>): Work['focus'] {
+  const byFilter: Record<string, string> = {};
+  for (const tab of Object.keys(FILTERS) as Tab[]) {
+    for (const f of FILTERS[tab]) {
+      const v = parseFocus(d[`cover_focus_${f.key}`]);
+      if (v) byFilter[f.key] = v;
+    }
+  }
+  return { base: parseFocus(d.cover_focus), byFilter };
 }
 
 export function youtubeId(url?: string): string | null {
@@ -210,6 +241,7 @@ export async function toWork(entry: WorkEntry): Promise<Work> {
     vocalVoices: vocalAttrs(d.vocal_voice, VOCAL_VOICES),
     tabs: tabsOf(d.categories, d.roles),
     href: withBase(`works/${entry.id}/`),
+    focus: focusOf(d as Record<string, unknown>),
   };
 }
 

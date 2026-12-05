@@ -72,6 +72,12 @@ const filters = FILTERS[tab];
           card.hidden = !ok;
           if (ok) shown++;
         });
+        // 커버 자르기 기준점: 필터가 하나만 켜져 있고 그 필터 전용 값(cover_focus_<key>)이 있으면 그 값, 아니면 기본값
+        const one = !all && keys.length === 1 ? keys[0] : null;
+        grid!.querySelectorAll<HTMLImageElement>('img[data-focus]').forEach((img) => {
+          const v = (one && img.getAttribute(`data-focus-${one}`)) || img.dataset.focus || '';
+          img.style.objectPosition = v;
+        });
         if (counter) counter.textContent = String(shown);
         if (empty) empty.hidden = shown > 0;
     }

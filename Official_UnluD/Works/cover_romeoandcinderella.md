@@ -32,6 +32,7 @@ vocal_voice:
   - Chest
   - Falsetto
   - Head
+cover_focus: 10%
 ---
 
 ## 2022.05.25 ver (FULL)

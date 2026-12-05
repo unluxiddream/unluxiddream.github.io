@@ -20,6 +20,7 @@ streaming_url:
 sheet_url:
 cover:
 genres: K-Independent
+cover_focus: 7%
 ---
 
 
