@@ -25,7 +25,7 @@ roles:
   - 편곡
 youtube_link: https://www.youtube.com/watch?v=G2zFTWb82m4
 streaming_url: https://push.fm/fl/ifmetagainindream
-cover: https://i9.ytimg.com/s_p/OLAK5uy_lV09C3ZU8tN0AGLh9V7bUPZQmgs1oeY6o/maxresdefault.jpg?sqp=CPDsztgGir7X7AMICNWTqb0GEAE=&rs=AOn4CLCy2JroJJpHlCQ_CjHLu1q4ti-Anw&v=1739213269
+cover: https://push.fm/fl/ifmetagainindream
 genres: Classical
 ---
 
