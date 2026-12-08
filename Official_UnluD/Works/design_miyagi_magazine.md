@@ -82,3 +82,28 @@ Writers : 김지섭, 정해슬, 조서현
 Design : 임수빈
 Translation : 아오야기 나기사(青柳凪紗)
 Special Thanks : 미야기현 서울사무소, 조규헌 교수님, 강제능 에디터님, 박은설
+
+상명대학교 한일문화콘텐츠전공 과목 '로컬콘텐츠와한일문화여행' 산출물
+
+---
+## 관련 기사
+
+### [한일문화콘텐츠전공, 일본 게센누마시장과 간담회 성료... 학생 제작 로컬매거진 결실](https://www.smu.ac.kr/fund/vision/schoolnews.do?mode=view&articleNo=767901) - 상명대학교 대외협력팀
+![[Attachments/260820_pieona.webp]]
+사진 : 상명대학교
+
+### [상명대 한일문화콘텐츠전공, 일본 게센누마시장과 간담회 진행](https://www.popcornnews.net/news/articleView.html?idxno=130255)
+
+### [상명대, 日 게센누마 시장과 간담회…지역 활성화 방안 논의](https://www.newsis.com/view/NISX20260821_0003757189)
+
+### [상명대 학생들, 일본 게센누마시장과 간담회 개최](https://news.bbsi.co.kr/news/articleView.html?idxno=4101880)
+
+### [상명대 학생들이 만든 ‘게센누마 이야기’, 한일 지역문화 교류로 이어졌다](https://www.enewstoday.co.kr/news/articleView.html?idxno=2461156)
+
+### [상명대 한일문화콘텐츠전공, 일본 게센누마시장과 간담회 성료... 학생 제작 로컬매거진 결실](https://edu.donga.com/news/articleView.html?idxno=111078)
+
+### [상명대 학생들, 日 게센누마 시장과 간담회…직접 만든 '로컬 매거진' 매개](https://www.beyondpost.co.kr/view.php?ud=20260820175405355292e75d13a3_30)
+
+### [상명대 학생 제작 로컬매거진, 일본 게센누마시장과 문화교류로 이어져](https://www.pointdaily.co.kr/news/articleView.html?idxno=316123)
+
+
