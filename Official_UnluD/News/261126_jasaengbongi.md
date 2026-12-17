@@ -1,9 +1,9 @@
 ---
 aliases:
-title: 상명대학교 작곡 전공 연주 수업 - 『자생본기(自生本記)』 공연 안내
+title: 상명대학교 뉴미디어작곡 연주 수업 - 『자생본기(自生本記)』 공연 안내
 subtitle:
-title_kr: 상명대학교 작곡 전공 연주 수업 - 『자생본기(自生本記)』 공연 안내
-title_en: Sangmyung University Composition Major Performance Class – Jasaengbongi (自生本記) Performance Notice
+title_kr: 상명대학교 뉴미디어작곡 연주 수업 - 『자생본기(自生本記)』 공연 안내
+title_en: Sangmyung University New Media Composition Major Performance Class – Jasaengbongi (自生本記) Performance Notice
 title_jp: 祥明大学 作曲専攻 演奏授業 – 『自生本記（자생본기）』に関するお知らせ
 title_cn: 祥明大学 作曲专业 演奏课 – 《自生本记（자생본기）》 演出通知
 featured: false

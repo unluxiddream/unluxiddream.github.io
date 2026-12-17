@@ -32,6 +32,8 @@ doc_link:
 
 **지금 보고 계신 이 홈페이지가 대상을 받았습니다.**
 
+![[Attachments/261204_ieum_awards.webp|심사 집계 및 시상식 대상, 촬영 성윤아 교수님|1000]]
+
 ![[Attachments/261204_ieum_poster.webp|2026 한일문화콘텐츠전공 학술제 IEUM ACADEMIC FESTIVAL 2026 사회를 잇다 사람과 사람을 잇다 장소와 이야기를 잇다 오늘과 내일을 잇다 밀레니엄관 5층 국제회의실|500]]
 
 ---
