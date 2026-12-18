@@ -1,89 +1,148 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHead from '../../components/PageHead.astro';
-import AboutView from '../../components/AboutView.astro';
-import type { AboutData } from '../../lib/about';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHead from "../../components/PageHead.astro";
+import AboutView from "../../components/AboutView.astro";
+import type { AboutData } from "../../lib/about";
 
 /* 이 아래 data 객체만 수정하면 About 페이지 내용이 바뀝니다 */
 const data: AboutData = {
-  lead: 'From dreamlike illusions to waves of reality.',
+  lead: "From dreamlike illusions to waves of reality.",
   intro: [
-    'Introduced to music through classical piano in elementary school, she transitioned to pop piano in middle school and began teaching herself composition. After entering Sangmyung University to major in Korea-Japan Cultural Contents, she pursued a double major in New Media Composition.',
-    'Her experience across these distinct disciplines culminates in a classical-based hybrid sound. Layering contemporary sensibilities over a solid structural foundation, she paints the illusions in her mind as vivid, real-world music.',
-    'The artist name UnluXidDream (/ʌnˈluːsɪd driːm/) was formed by adding the negating prefix “Un-” to “Lucid Dream” and replacing the letter “c” with “X,” an intuitive mark of negation. It carries the meaning of bringing the illusions of a lucid dream out of the dream and into reality.',
+    "Introduced to music through classical piano in elementary school, she transitioned to pop piano in middle school and began teaching herself composition. After entering Sangmyung University to major in Korea-Japan Cultural Contents, she pursued a double major in New Media Composition.",
+    "Her experience across these distinct disciplines culminates in a classical-based hybrid sound. Layering contemporary sensibilities over a solid structural foundation, she paints the illusions in her mind as vivid, real-world music.",
+    "The artist name UnluXidDream (/ʌnˈluːsɪd driːm/) was formed by adding the negating prefix “Un-” to “Lucid Dream” and replacing the letter “c” with “X,” an intuitive mark of negation. It carries the meaning of bringing the illusions of a lucid dream out of the dream and into reality.",
   ],
-  realName: { label: 'Real name', name: '임수빈(iM SOOBIN)' },
+  realName: { label: "Real name", name: "임수빈(iM SOOBIN)" },
   teachers: {
-    label: 'Studied under',
+    label: "Studied under",
     items: [
-      { field: 'Composition', names: 'Seung Jae Chung, Joohwan Kim(ENDO KIM)' },
-      { field: 'Piano', names: '배민서' },
+      { field: "Composition", names: "Seung Jae Chung, Joohwan Kim(ENDO KIM)" },
+      { field: "Piano", names: "배민서" },
     ],
   },
   labels: {
-    fields: 'Fields', education: 'Education', awards: 'Awards', discography: 'Discography', projects: 'Projects',
-    activities: 'Other Activities', portfolio: 'Selected Works', contact: 'Contact',
-    viewWork: 'View work', viewTab: 'Browse works',
+    fields: "Fields",
+    education: "Education",
+    awards: "Awards",
+    discography: "Discography",
+    projects: "Projects",
+    activities: "Other Activities",
+    portfolio: "Selected Works",
+    contact: "Contact",
+    viewWork: "View work",
+    viewTab: "Browse works",
   },
   fields: [
-    { label: 'Vocals', to: 'music/?filter=vocal' },
-    { label: 'Composition', to: 'music/?filter=compose' },
-    { label: 'Arrangement', to: 'music/?filter=arrange' },
-    { label: 'Lyrics', to: 'music/?filter=lyrics' },
-    { label: 'Design', to: 'visual/?filter=design' },
-    { label: 'Illustration', to: 'visual/?filter=illust' },
-    { label: 'Video', to: 'visual/?filter=video' },
-    { label: 'Japanese Translation', to: 'other/?filter=translate' },
+    { label: "Vocals", to: "music/?filter=vocal" },
+    { label: "Composition", to: "music/?filter=compose" },
+    { label: "Arrangement", to: "music/?filter=arrange" },
+    { label: "Lyrics", to: "music/?filter=lyrics" },
+    { label: "Design", to: "visual/?filter=design" },
+    { label: "Illustration", to: "visual/?filter=illust" },
+    { label: "Video", to: "visual/?filter=video" },
+    { label: "Japanese Translation", to: "other/?filter=translate" },
   ],
   education: [
-    'Sangmyung University — Korean-Japanese Cultural Contents, College of Humanities & Social Sciences / New Media Composition, Department of Music, College of Culture & Arts (enrolled 2023–)',
+    "Sangmyung University — Korea-Japan Cultural Contents, College of Humanities & Social Sciences / New Media Composition, Department of Music, College of Culture & Arts (enrolled 2023–)",
   ],
   awards: [
-    { year: '2026', title: 'Official UnluXidDream', award: 'Grand Prize', note: 'Sangmyung University Korean-Japanese Cultural Contents Academic Festival “IEUM: Connecting Society” — Content Production\n1-person team (planning, design, development)', workId: 'development_officialunlud', highlight: true },
-    { year: '2026', title: 'LOCUS — Local Travel Curation Platform', award: 'Honorable Mention', note: 'Sangmyung University Korean-Japanese Cultural Contents Academic Festival “IEUM: Connecting Society” — Content Production\nTeam of 4 (co-planning, co-design, lead development)' },
+    {
+      year: "2026",
+      title: "Official UnluXidDream",
+      award: "Grand Prize",
+      note: "Sangmyung University Korean-Japanese Cultural Contents Academic Festival “IEUM: Connecting Society” — Content Production\n1-person team (planning, design, development)",
+      workId: "development_officialunlud",
+      highlight: true,
+    },
+    {
+      year: "2026",
+      title: "LOCUS — Local Travel Curation Platform",
+      award: "Honorable Mention",
+      note: "Sangmyung University Korean-Japanese Cultural Contents Academic Festival “IEUM: Connecting Society” — Content Production\nTeam of 4 (co-planning, co-design, lead development)",
+    },
   ],
   discography: [
-    { year: '2026', title: '{title}', format: 'Single', workId: 'ilsaenghui1' },
-    { year: '2026', title: '{title}', format: 'Single', workId: 'yuuwaeru' },
-    { year: '2026', title: '{title}', format: 'Single', workId: 'shinhwafororchestra' },
-    { year: '2026', title: '{title}', format: 'Single', workId: 'formysunlight' },
-    { year: '2025', title: 'kono hanawa shinase mashita — この花は死なせました', format: 'Single', note: 'Composition, lyrics & vocals', workId: 'konohanahashinasemashita' },
-    { year: '2025', title: '{title}', format: 'Single', workId: 'ifmetagainindream' },
-    { year: '2024', title: '{title}', format: 'EP', workId: 'suiteforpianosolo' },
-    { year: '2024', title: '{title}', format: 'Single', workId: 'timing-luck-fate' },
-    { year: '2023', title: '{title}', format: 'Single', workId: '1000forest' },
+    { year: "2026", title: "{title}", format: "Single", workId: "ilsaenghui1" },
+    { year: "2026", title: "{title}", format: "Single", workId: "yuuwaeru" },
+    {
+      year: "2026",
+      title: "{title}",
+      format: "Single",
+      workId: "shinhwafororchestra",
+    },
+    {
+      year: "2026",
+      title: "{title}",
+      format: "Single",
+      workId: "formysunlight",
+    },
+    {
+      year: "2025",
+      title: "kono hanawa shinase mashita — この花は死なせました",
+      format: "Single",
+      note: "Composition, lyrics & vocals",
+      workId: "konohanahashinasemashita",
+    },
+    {
+      year: "2025",
+      title: "{title}",
+      format: "Single",
+      workId: "ifmetagainindream",
+    },
+    {
+      year: "2024",
+      title: "{title}",
+      format: "EP",
+      workId: "suiteforpianosolo",
+    },
+    {
+      year: "2024",
+      title: "{title}",
+      format: "Single",
+      workId: "timing-luck-fate",
+    },
+    { year: "2023", title: "{title}", format: "Single", workId: "1000forest" },
   ],
-  projects: [{ year: '2026–', title: 'Project・LuDiA' }],
+  projects: [{ year: "2026–", title: "Project・LuDiA" }],
   activities: [
-    { year: '2026–', title: 'UnTuned Live Challenge', workId: 'cover_untunedlivechallange' },
-    { year: '2026–', title: 'LeXidN — VOCALOID × producer unit', url: 'https://www.youtube.com/playlist?list=PLNbkmfiKfi0M' },
+    {
+      year: "2026–",
+      title: "UnTuned Live Challenge",
+      workId: "cover_untunedlivechallange",
+    },
+    {
+      year: "2026–",
+      title: "LeXidN — VOCALOID × producer unit",
+      url: "https://www.youtube.com/playlist?list=PLNbkmfiKfi0M",
+    },
   ],
   portfolio: [
     {
-      genre: 'Orchestral Composition',
-      title: 'UnluXidDream 5th Single 「{title}」',
-      workId: 'shinhwafororchestra',
+      genre: "Orchestral Composition",
+      title: "UnluXidDream 5th Single 「{title}」",
+      workId: "shinhwafororchestra",
     },
     {
-      genre: 'Musical Number — Composition & Vocals',
-      title: '【Official】 {title} 【Project・LuDiA】',
-      workId: 'ilsaenghui1',
+      genre: "Musical Number — Composition & Vocals",
+      title: "【Official】 {title} 【Project・LuDiA】",
+      workId: "ilsaenghui1",
     },
     {
-      genre: 'Classical EDM — Composition & Performance',
-      title: '【Official】 UnluXidDream 「{title}」 【Project・LuDiA】',
-      workId: 'yuuwaeru',
+      genre: "Classical EDM — Composition & Performance",
+      title: "【Official】 UnluXidDream 「{title}」 【Project・LuDiA】",
+      workId: "yuuwaeru",
     },
     {
-      genre: 'J-POP Vocals',
-      title: 'I\'MKL 1st Single 「{title}」',
-      workId: 'konohanahashinasemashita',
+      genre: "J-POP Vocals",
+      title: "I'MKL 1st Single 「{title}」",
+      workId: "konohanahashinasemashita",
     },
-    { genre: 'Album Cover Art Design', to: 'visual/?filter=albumart' },
-    { genre: 'Calligraphy', to: 'visual/?filter=calli' },
+    { genre: "Album Cover Art Design", to: "visual/?filter=albumart" },
+    { genre: "Calligraphy", to: "visual/?filter=calli" },
   ],
 };
 ---
+
 <BaseLayout title="About" active="about" pageLang="en">
   <PageHead title="About" />
   <AboutView lang="en" data={data} />
