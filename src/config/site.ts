@@ -8,6 +8,12 @@ export const SITE = {
   /** About 프로필 카드의 이름 위 독음 (요미가나처럼 작게). 영어는 국제음성기호(IPA) */
   reading: { ko: '언루시드 드림', en: '/ʌnˈluːsɪd driːm/', jp: 'アンルシッドドリーム', cn: '恩路西德德林' },
   email: 'unluxiddream@naver.com',
+  /** 화면에는 안 보이는 추가 별칭. 검색엔진용 구조화 데이터(Person.alternateName)에만 쓰입니다 */
+  extraAliases: ['언루드', 'アンルード'],
+  /** 본명 표기들. 검색엔진용 구조화 데이터(About 페이지의 Person.alternateName)에만 쓰입니다 */
+  realNames: ['임수빈', 'iM SOOBIN', '任秀彬', 'イム・スビン'],
+  /** 소속 (구조화 데이터 Person.affiliation) */
+  affiliation: 'Sangmyung University',
 };
 
 /**

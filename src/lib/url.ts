@@ -5,3 +5,8 @@ export function withBase(path = ''): string {
   const clean = path.replace(/^\//, '');
   return `${base}/${clean}`;
 }
+
+/** 구조화 데이터에서 「UnluXidDream」 인물을 가리키는 고유 ID (모든 페이지에서 같은 값) */
+export function personId(site: URL): string {
+  return `${new URL(withBase(''), site).href}#person`;
+}

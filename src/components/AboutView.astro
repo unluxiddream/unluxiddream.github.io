@@ -1,12 +1,12 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import T from './T.astro';
 import LinkList from './LinkList.astro';
-import { LINKS, SITE, type LangKey } from '../config/site';
+import { FOOTER_LINKS, LANGS, LINKS, SITE, type LangKey } from '../config/site';
 import profileCrop from '../assets/images/241030_Profile_Crop.webp';
 import type { AboutData } from '../lib/about';
 import { getWorks } from '../lib/works';
-import { withBase } from '../lib/url';
+import { personId, withBase } from '../lib/url';
 
 interface Props {
   lang: LangKey;
@@ -25,7 +25,43 @@ const internal = (to?: string) => (to ? withBase(to) : undefined);
 const arrow = '<svg viewBox="0 0 12 10" aria-hidden="true"><polygon points="0,4 8,4 8,0 12,5 8,10 8,6 0,6" /></svg>';
 const ext = '<svg class="tl-ext" viewBox="0 0 10 10" aria-hidden="true"><polygon points="2,0 10,0 10,8 8,8 8,3.4 1.4,10 0,8.6 6.6,2 2,2" /></svg>';
 const L = data.labels;
+
+/* 검색엔진용 구조화 데이터: 이 페이지는 UnluXidDream 의 프로필 페이지(ProfilePage → Person)
+ *  - sameAs: 본인 외부 프로필 (site.ts 의 LINKS · FOOTER_LINKS 에서 자동 수집, 후원 링크 제외)
+ *  - alternateName: 별칭 · 독음 · 본명 (site.ts 의 SITE) */
+const site = Astro.site ?? new URL(Astro.url.origin);
+const photo = await getImage({ src: profileCrop, width: 600, format: 'webp' });
+const profileLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(Astro.url.pathname, site).href,
+  inLanguage: LANGS.find((l) => l.key === lang)?.locale,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': personId(site),
+    name: SITE.name,
+    alternateName: [
+      ...new Set([
+        ...SITE.alias.split('|').map((s) => s.trim()),
+        ...SITE.extraAliases,
+        SITE.reading.ko, SITE.reading.jp, SITE.reading.cn,
+        ...SITE.realNames,
+      ]),
+    ].filter((s) => s && s !== SITE.name),
+    description: data.lead ?? data.intro[0],
+    image: new URL(photo.src, site).href,
+    email: `mailto:${SITE.email}`,
+    knowsAbout: data.fields.map((f) => f.label),
+    affiliation: { '@type': 'CollegeOrUniversity', name: SITE.affiliation },
+    sameAs: [
+      ...new Set(
+        [...LINKS.business, ...LINKS.follow, ...LINKS.listen, ...LINKS.sheet, ...LINKS.blog, ...FOOTER_LINKS].map((l) => l.url),
+      ),
+    ],
+  },
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(profileLd)} />
 <div class="about wrap">
   <aside class="about-side">
     <div class="about-card">
