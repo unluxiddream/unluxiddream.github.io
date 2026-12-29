@@ -12,6 +12,7 @@ release_date: "20261126"
 categories:
 work_type:
 projects:
+  - Project LuDiA
 roles:
 youtube_link:
 streaming_url:

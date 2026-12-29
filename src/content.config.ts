@@ -106,6 +106,8 @@ const news = defineCollection({
     /** Info / Release / LiveEvent / Award (src/config/site.ts 의 NEWS_TYPES) */
     news_type: strList,
     cover: coverStr,
+    /** 썸네일 자르기 기준점 (비우면 top). 작업물과 같은 형식: top / bottom / center 20% 등 */
+    cover_focus: optStr,
     youtube_link: optStr,
     streaming_url: optStr,
     sheet_url: optStr,

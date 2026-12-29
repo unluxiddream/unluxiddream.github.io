@@ -57,6 +57,7 @@ const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.d
                       <img
                         src={n.cover}
                         alt=""
+                        style={`object-position:${n.focus}`}
                         loading="lazy"
                         decoding="async"
                         data-fb={n.fromYoutube ? n.fallback : undefined}

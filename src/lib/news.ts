@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { LANGS, NEWS_TYPES, PROJECTS, type LangKey } from '../config/site';
 import { formatDate, parseCustomDate, type ParsedDate } from './date';
-import { coverFromValue, getWorks, type CoverInfo, type Work } from './works';
+import { coverFromValue, getWorks, parseFocus, type CoverInfo, type Work } from './works';
 import { withBase } from './url';
 
 export type NewsEntry = CollectionEntry<'news'>;
@@ -20,6 +20,8 @@ export interface News extends CoverInfo {
   types: (typeof NEWS_TYPES)[number][];
   projects: { name: string; label: string; className: string }[];
   href: string;
+  /** 썸네일 자르기 기준점 (CSS object-position). cover_focus 값, 비우면 top (세로 포스터의 제목이 보이도록) */
+  focus: string;
 }
 
 /** 대소문자·띄어쓰기·기호 차이 무시 (LiveEvent = Live&Event = live event) */
@@ -45,6 +47,7 @@ export async function toNews(entry: NewsEntry): Promise<News> {
     // News 카드는 cover 값이 있을 때만 이미지 표시 (유튜브·본문 이미지로 대신 채우지 않음)
     ...(await coverFromValue(d.cover, `news/${entry.id}`)),
     href: withBase(`news/${entry.id}/`),
+    focus: parseFocus(d.cover_focus) ?? 'top',
   };
 }
 
