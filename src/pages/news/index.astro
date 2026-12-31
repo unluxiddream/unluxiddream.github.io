@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import T from '../../components/T.astro';
-import { LANGS, NEWS_TYPES } from '../../config/site';
+import NewsCard from '../../components/NewsCard.astro';
+import { NEWS_TYPES } from '../../config/site';
 import { getNews } from '../../lib/news';
 
 const news = await getNews();
 const CATS = [{ key: 'all', label: 'ALL' }, ...NEWS_TYPES.map((t) => ({ key: t.key, label: t.label }))];
-const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.dataset.fb;this.dataset.fb='';this.classList.add('is-hq')}`;
 ---
 <BaseLayout title="News" active="news">
   <PageHead title="News" />
@@ -38,34 +38,7 @@ const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.d
           <ol class="news-list">
             {news.map((n) => (
               <li data-news-item data-types={n.types.map((t) => t.key).join(' ')}>
-                <a class:list={['news-card', { 'has-cover': n.cover, 'is-pinned': n.data.pin !== undefined }]} href={n.href}>
-                  {n.data.pin !== undefined && <span class="news-pins" aria-hidden="true"><i></i><i></i><i></i><i></i></span>}
-                  <div class="news-card-body">
-                    <p class="news-meta">
-                      {n.dateLabel && <time class="news-date">{n.dateLabel}</time>}
-                      {n.types.map((t) => <span class="news-type">{t.label}</span>)}
-                      {n.projects.map((p) => (
-                        <span class:list={['tagpin', 'tagpin--proj', 'news-proj', p.className]}><span class="tag">{p.label}</span></span>
-                      ))}
-                    </p>
-                    <h2 class="news-title">
-                      {LANGS.map((l) => <span class="i18n" data-l={l.key} lang={l.locale}>{n.titles[l.key]}</span>)}
-                    </h2>
-                  </div>
-                  {n.cover && (
-                    <span class="news-thumb">
-                      <img
-                        src={n.cover}
-                        alt=""
-                        style={`object-position:${n.focus}`}
-                        loading="lazy"
-                        decoding="async"
-                        data-fb={n.fromYoutube ? n.fallback : undefined}
-                        onload={n.fromYoutube ? ytHandler : undefined}
-                      />
-                    </span>
-                  )}
-                </a>
+                <NewsCard news={n} />
               </li>
             ))}
           </ol>

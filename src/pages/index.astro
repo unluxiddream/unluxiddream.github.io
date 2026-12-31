@@ -3,11 +3,14 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import T from '../components/T.astro';
 import WorkGrid from '../components/WorkGrid.astro';
+import NewsCard from '../components/NewsCard.astro';
 import SineWaves from '../components/SineWaves.astro';
-import { DISCIPLINES, SITE } from '../config/site';
-import { getWorks } from '../lib/works';
+import { DISCIPLINES, LANGS, SITE } from '../config/site';
+import { getWorks, type Tab } from '../lib/works';
+import { getNews } from '../lib/news';
 import { withBase } from '../lib/url';
 import { UI, type UIKey } from '../lib/i18n';
+import profileCrop from '../assets/images/241030_Profile_Crop.webp';
 // Home 캐릭터: 기본은 실루엣(shadow), 호버·탭하면 일반 버전 (둘 다 Obsidian 볼트 Attachments 폴더)
 import charImg from '../../Official_UnluD/Attachments/261108_luD.png';
 import charShadow from '../../Official_UnluD/Attachments/261108_luD_shadow.png';
@@ -18,6 +21,21 @@ const shadowMask = await getImage({ src: charShadow, width: 990, format: 'webp' 
 const works = await getWorks();
 const featured = works.filter((w) => w.data.featured);
 const shown = (featured.length ? featured : works).slice(0, 8);
+
+// News: 맨 위 고정 소식(pin 이 가장 작은 것, 지금은 「저작권 및 이용 안내」) 1개 + 그 외 최신 소식 3개
+const allNews = await getNews();
+const topNews = allNews[0]?.data.pin !== undefined ? allNews[0] : undefined;
+const latestNews = allNews.filter((n) => n !== topNews).sort((a, b) => b.sortKey - a.sortKey).slice(0, 3);
+const homeNews = [...(topNews ? [topNews] : []), ...latestNews];
+
+// Music · Visual · Other Works: 탭별 최신 작품을 한 줄(가로 스크롤)로. 개수는 ROW_MAX 로 조절
+const ROW_MAX = 12;
+const ROWS: { tab: Tab; title: string; href: string; genres: boolean }[] = [
+  { tab: 'music', title: 'Music', href: withBase('music/'), genres: true },
+  { tab: 'visual', title: 'Visual', href: withBase('visual/'), genres: false },
+  { tab: 'other', title: 'Other Works', href: withBase('other/'), genres: false },
+];
+const rows = ROWS.map((r) => ({ ...r, works: works.filter((w) => w.tabs.includes(r.tab)).slice(0, ROW_MAX) }));
 
 const disciplines = DISCIPLINES.map((d) => ({
   ...d,
@@ -64,10 +82,10 @@ const disciplines = DISCIPLINES.map((d) => ({
     </div>
   </section>
 
-  <!-- I. HIGHLIGHTS -->
+  <!-- HIGHLIGHTS -->
   <section class="section wrap">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-idx">I.</span>Highlights</h2>
+      <h2 class="section-title">Highlights</h2>
       <a class="section-more" href={withBase('music/')}>
         <T k="home.viewall" />
         <svg viewBox="0 0 12 10" aria-hidden="true"><polygon points="0,4 8,4 8,0 12,5 8,10 8,6 0,6" /></svg>
@@ -76,23 +94,80 @@ const disciplines = DISCIPLINES.map((d) => ({
     <WorkGrid works={shown} id="featured" showGenres />
   </section>
 
-  <!-- II. WORKS -->
-  <section class="section wrap">
+  <!-- NEWS -->
+  <section class="section section--tight wrap">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-idx">II.</span>Works</h2>
+      <h2 class="section-title">News</h2>
+      <a class="section-more" href={withBase('news/')}>
+        <T k="home.viewall" />
+        <svg viewBox="0 0 12 10" aria-hidden="true"><polygon points="0,4 8,4 8,0 12,5 8,10 8,6 0,6" /></svg>
+      </a>
     </div>
-    <ol class="disc">
+    <ol class="news-list news-list--home">
+      {homeNews.map((n) => <li><NewsCard news={n} compact /></li>)}
+    </ol>
+  </section>
+
+  <!-- MUSIC · VISUAL · OTHER WORKS (가로 스크롤 한 줄) -->
+  {rows.map((r) => (
+    <section class="section section--tight wrap">
+      <div class="section-head">
+        <h2 class="section-title">{r.title}</h2>
+        <a class="section-more" href={r.href}>
+          <T k="home.viewall" />
+          <svg viewBox="0 0 12 10" aria-hidden="true"><polygon points="0,4 8,4 8,0 12,5 8,10 8,6 0,6" /></svg>
+        </a>
+      </div>
+      <div class="row-scroll" data-row-scroll>
+        <WorkGrid works={r.works} id={`home-${r.tab}`} showGenres={r.genres} row />
+        <button type="button" class="row-nav row-nav--prev" data-row-nav="-1" aria-label="Previous" hidden>
+          <svg viewBox="0 0 10 16" aria-hidden="true"><polyline points="8,1 2,8 8,15" /></svg>
+        </button>
+        <button type="button" class="row-nav row-nav--next" data-row-nav="1" aria-label="Next" hidden>
+          <svg viewBox="0 0 10 16" aria-hidden="true"><polyline points="2,1 8,8 2,15" /></svg>
+        </button>
+      </div>
+    </section>
+  ))}
+
+  <!-- ALL WORKS -->
+  <section class="section section--tight wrap">
+    <div class="section-head">
+      <h2 class="section-title">ALL Works</h2>
+    </div>
+    <ol class="disc disc--compact">
       {disciplines.map((d) => (
         <li class:list={['disc-item', { 'disc-item--main': d.main }]}>
           <a href={d.href}>
-            {d.main && <span class="disc-main"><T k="home.main" /></span>}
-            <span class="disc-name"><T k={`disc.${d.key}` as UIKey} /></span>
+            <span class="disc-name">
+              {d.main && <span class="disc-main"><T k="home.main" /></span>}
+              <T k={`disc.${d.key}` as UIKey} />
+            </span>
+            <span class="disc-count"><b>{d.count}</b></span>
             {`disc.${d.key}.sub` in UI && <span class="disc-sub"><T k={`disc.${d.key}.sub` as UIKey} /></span>}
-            <span class="disc-count"><b>{d.count}</b> Works</span>
           </a>
         </li>
       ))}
     </ol>
+  </section>
+
+  <!-- ABOUT (명함) -->
+  <section class="section section--tight wrap">
+    <div class="section-head">
+      <h2 class="section-title">About</h2>
+    </div>
+    <a class="namecard" href={withBase('ko/about/')} data-about-link>
+      <p class="namecard-catch"><T v={SITE.catchphrase} /></p>
+      <div class="namecard-body">
+        <Image src={profileCrop} alt="" class="namecard-photo" widths={[160, 320]} sizes="160px" />
+        <div class="namecard-text">
+          <p class="namecard-yomi">{LANGS.map((l) => <span class="i18n" data-l={l.key} lang={l.locale}>{SITE.reading[l.key]}</span>)}</p>
+          <p class="namecard-name"><span class="hl">Unlu</span>Xid<span class="hl">D</span>ream</p>
+          <p class="namecard-alias">{SITE.alias}</p>
+          <p class="namecard-mail">{SITE.email}</p>
+        </div>
+      </div>
+    </a>
   </section>
 
   <!-- CONTACT BAND -->
@@ -115,6 +190,29 @@ const disciplines = DISCIPLINES.map((d) => ({
 </BaseLayout>
 
 <script>
+  // 홈 가로 스크롤 줄: 양 끝 화살표 버튼 + 가장자리 흐림(더 있다는 표시). 끝에 닿으면 그쪽은 숨김
+  document.querySelectorAll<HTMLElement>('[data-row-scroll]').forEach((wrap) => {
+    const row = wrap.querySelector<HTMLElement>('.grid--row');
+    if (!row) return;
+    const prev = wrap.querySelector<HTMLButtonElement>('[data-row-nav="-1"]')!;
+    const next = wrap.querySelector<HTMLButtonElement>('[data-row-nav="1"]')!;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      const atStart = row.scrollLeft <= 14; // 안쪽 여백(12px) 만큼은 여유를 둠
+      const atEnd = row.scrollLeft >= max - 14;
+      prev.hidden = atStart;
+      next.hidden = atEnd;
+      wrap.classList.toggle('is-start', atStart);
+      wrap.classList.toggle('is-end', atEnd);
+    };
+    [prev, next].forEach((b) =>
+      b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.rowNav) * row.clientWidth * 0.8, behavior: 'smooth' })),
+    );
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
   // 터치 기기(호버 없음): 탭할 때마다 실루엣 ↔ 일반 버전 전환. 키보드는 Enter/Space
   document.querySelectorAll<HTMLElement>('[data-hero-char]').forEach((el) => {
     const toggle = () => el.classList.toggle('is-revealed');

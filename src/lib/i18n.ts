@@ -99,13 +99,6 @@ export const UI = {
   'search.prompt': { ko: '검색어를 입력해 주세요.', en: 'Type something to search.', jp: '検索ワードを入力してください。', cn: '请输入搜索内容。' },
   'search.empty': { ko: '검색 결과가 없습니다.', en: 'No results found.', jp: '該当する作品がありません。', cn: '没有找到相关作品。' },
 
-  'footer.notice': {
-    ko: '본 사이트는 포트폴리오 열람을 위한 비상업적 개인 사이트입니다.',
-    en: 'This is a non-commercial personal website intended solely as a portfolio.',
-    jp: '本サイトはポートフォリオ閲覧を目的とした非営利の個人サイトです。',
-    cn: '本网站为仅用于展示作品集的非商业性个人网站。',
-  },
-
   'nf.title': { ko: '페이지를 찾을 수 없습니다.', en: 'Page not found.', jp: 'ページが見つかりません。', cn: '找不到页面。' },
   'nf.home': { ko: '홈으로', en: 'Go home', jp: 'ホームへ', cn: '返回首页' },
 } satisfies Record<string, Dict>;

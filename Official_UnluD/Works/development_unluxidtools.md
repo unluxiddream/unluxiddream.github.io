@@ -23,6 +23,7 @@ sheet_url:
 cover: "[[Attachments/unluxidtools_main_square_en.webp]]"
 genres: Web App
 github_url: https://github.com/unluxiddream/unluxiddream-musical-tools
+liveserver_url: https://tools.unluxiddream.com
 ---
 # unluxidTOOLS: Ear Training & Studio Utilities
 

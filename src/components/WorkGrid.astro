@@ -10,14 +10,16 @@ interface Props {
   tab?: Tab;
   /** 카드 제목 아래에 genres 값을 표시할지 */
   showGenres?: boolean;
+  /** 한 줄로 늘어놓고 가로 스크롤 (홈 화면용) */
+  row?: boolean;
 }
-const { works, id = 'works', tab, showGenres = false } = Astro.props;
+const { works, id = 'works', tab, showGenres = false, row = false } = Astro.props;
 ---
 {works.length === 0 ? (
   <p class="empty"><T k="list.empty" /></p>
 ) : (
   <>
-    <div class="grid" id={id} data-grid>
+    <div class:list={['grid', { 'grid--row': row }]} id={id} data-grid>
       {works.map((w) => <WorkCard work={w} tab={tab} showGenres={showGenres} />)}
     </div>
     {tab && <p class="empty" data-filter-empty hidden><T k="filter.empty" /></p>}

@@ -28,7 +28,8 @@ cover_focus: bottom
 
 2025년 8월 27일 오후 6시 30분, 홍대 플렉스라운지에서 열린 상명대학교 중앙동아리 소리마을, 얘놀, 발틱의 연합공연 「소얘마틱」에 베이스로 참여하였습니다.
 
-- **8번** | [[Works/cover_marunouchisadistic_bass|丸ノ内サディスティック]] (원곡: 椎名林檎) - 베이스
+- **8번** | [[Works/cover_marunouchisadistic_bass|丸ノ内サディスティック]] (원곡: 椎名林檎)
+	- 베이스 : 임수빈(UnluXidDream)
 
 ---
 

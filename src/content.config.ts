@@ -73,6 +73,8 @@ const works = defineCollection({
     sheet_url: optStr,
     /** 개발물: 배포 페이지 (상세 페이지 DOWNLOAD 버튼) */
     community_url: optStr,
+    /** 웹 개발물: 실제 운영 중인 사이트 주소 (카드·상세 페이지 「Live Site」 버튼) */
+    liveserver_url: optStr,
     /** 개발물: 소스 저장소 (상세 페이지 「GitHub에서 보기」 버튼) */
     github_url: optStr,
     cover: coverStr,
@@ -112,6 +114,7 @@ const news = defineCollection({
     streaming_url: optStr,
     sheet_url: optStr,
     community_url: optStr,
+    liveserver_url: optStr,
     github_url: optStr,
     /** 관련 문서 [[파일명]] (여러 개 가능) → 상세 페이지 본문 아래 카드 */
     doc_link: docList,

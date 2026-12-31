@@ -27,8 +27,8 @@ doc_link:
 
 상명대학교 한일문화콘텐츠전공 2026 학술제 「이음 : 사회를 잇다」 콘텐츠 제작 부문에서 제가 개발한 두 작품이 수상하였습니다.
 
-- **대상** | 『[[Works/development_officialunlud|Official UnluXidDream]]』 (1인 팀 / 단독 기획, 디자인, 개발)
-- **장려상** | 로컬 여행 큐레이션 플랫폼, 『LOCUS』 (4인 팀 / 공동 기획, 공동 디자인, 개발 전담)
+- **대상** | 『[[Works/development_officialunlud|Official UnluXidDream]]』 (1인 팀 임수빈 / 단독 기획, 디자인, 개발)
+- **장려상** | 로컬 여행 큐레이션 플랫폼, 『LOCUS』 (4인 팀 LOCUS / 공동 기획, 공동 디자인, 개발 전담)
 
 **지금 보고 계신 이 홈페이지가 대상을 받았습니다.**
 

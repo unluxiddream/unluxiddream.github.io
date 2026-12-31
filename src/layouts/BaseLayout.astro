@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
-import T from '../components/T.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import { SITE, type LangKey } from '../config/site';
 import { personId, withBase } from '../lib/url';
@@ -111,7 +110,6 @@ const isHome = Astro.url.pathname === withBase('');
         <div class="footer-meta">
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <p class="footer-copy">© {year} {SITE.name}. All rights reserved.</p>
-          <p class="footer-notice"><T k="footer.notice" /></p>
         </div>
       </div>
     </footer>

@@ -1,0 +1,42 @@
+---
+/** News 카드 (News 목록 · 홈 News 영역 공용). compact = 홈용 낮은 카드 */
+import { LANGS } from '../config/site';
+import type { News } from '../lib/news';
+
+interface Props {
+  news: News;
+  compact?: boolean;
+}
+const { news: n, compact = false } = Astro.props;
+// 홈(compact)에서는 커버 이미지를 표시하지 않음
+const cover = compact ? null : n.cover;
+const ytHandler = `if(this.dataset.fb&&(this.naturalWidth<=120)){this.src=this.dataset.fb;this.dataset.fb='';this.classList.add('is-hq')}`;
+---
+<a class:list={['news-card', { 'has-cover': cover, 'is-pinned': n.data.pin !== undefined, 'news-card--compact': compact }]} href={n.href}>
+  {n.data.pin !== undefined && <span class="news-pins" aria-hidden="true"><i></i><i></i><i></i><i></i></span>}
+  <div class="news-card-body">
+    <p class="news-meta">
+      {n.dateLabel && <time class="news-date">{n.dateLabel}</time>}
+      {n.types.map((t) => <span class="news-type">{t.label}</span>)}
+      {n.projects.map((p) => (
+        <span class:list={['tagpin', 'tagpin--proj', 'news-proj', p.className]}><span class="tag">{p.label}</span></span>
+      ))}
+    </p>
+    <h2 class="news-title">
+      {LANGS.map((l) => <span class="i18n" data-l={l.key} lang={l.locale}>{n.titles[l.key]}</span>)}
+    </h2>
+  </div>
+  {cover && (
+    <span class="news-thumb">
+      <img
+        src={n.cover}
+        alt=""
+        style={`object-position:${n.focus}`}
+        loading="lazy"
+        decoding="async"
+        data-fb={n.fromYoutube ? n.fallback : undefined}
+        onload={n.fromYoutube ? ytHandler : undefined}
+      />
+    </span>
+  )}
+</a>

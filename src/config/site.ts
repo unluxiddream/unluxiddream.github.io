@@ -8,6 +8,8 @@ export const SITE = {
   /** About 프로필 카드의 이름 위 독음 (요미가나처럼 작게). 영어는 국제음성기호(IPA) */
   reading: { ko: '언루시드 드림', en: '/ʌnˈluːsɪd driːm/', jp: 'アンルシッドドリーム', cn: '恩路西德德林' },
   email: 'unluxiddream@naver.com',
+  /** 홈 화면 명함 맨 위 캐치프레이즈 (About 페이지 맨 위 대표 문구와 같은 내용. About 쪽은 각 about.astro 의 lead) */
+  catchphrase: { ko: '꿈속의 환상을, 현실의 파동으로.', en: 'From dreamlike illusions to waves of reality.', jp: '夢の中の幻想を、現実の波動へ。', cn: '将梦境中的幻想，化为现实的波动。' },
   /** 화면에는 안 보이는 추가 별칭. 검색엔진용 구조화 데이터(Person.alternateName)에만 쓰입니다 */
   extraAliases: ['언루드', 'アンルード'],
   /** 본명 표기들. 검색엔진용 구조화 데이터(About 페이지의 Person.alternateName)에만 쓰입니다 */

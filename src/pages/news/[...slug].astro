@@ -63,12 +63,18 @@ const backHref = withBase('news/');
         </section>
       )}
 
-      {(d.streaming_url || d.youtube_link || d.sheet_url || d.community_url || d.github_url) && (
+      {(d.streaming_url || d.youtube_link || d.sheet_url || d.liveserver_url || d.community_url || d.github_url) && (
         <div class="work-actions news-actions">
           {d.streaming_url && (
             <a class="btn btn--primary" href={d.streaming_url} target="_blank" rel="noopener">
               <svg viewBox="0 0 10 12" aria-hidden="true"><polygon points="0,0 10,6 0,12" /></svg>
               Streaming
+            </a>
+          )}
+          {d.liveserver_url && (
+            <a class="btn btn--primary" href={d.liveserver_url} target="_blank" rel="noopener">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1h7v7h-1.5V3.6L2 11.1.9 10l7.5-7.5H4z" /></svg>
+              Live Site
             </a>
           )}
           {d.youtube_link && (

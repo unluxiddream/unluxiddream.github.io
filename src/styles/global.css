@@ -183,6 +183,7 @@ html[data-lang='cn'] :is(div, p).i18n[data-l='cn'] { display: block; }
 }
 main { min-height: 70vh; }
 .section { padding-block: 72px; }
+.section--tight { padding-block: 44px; } /* 홈 화면 아래쪽 영역들: 스크롤 부담을 줄이도록 간격 축소 */
 .section--grid { padding-top: 32px; }
 
 /*  5. Controls (공통 사각 버튼)  */
@@ -785,6 +786,87 @@ html.drawer-open .drawer { transform: none; }
   .disc-main { right: 14px; }
 }
 
+/* 홈 「ALL Works」: 낮은 칸 (이름 · 개수 한 줄 + 설명 한 줄) */
+.disc--compact .disc-item a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 10px;
+  min-height: 0; padding: 14px 16px 16px;
+}
+.disc--compact .disc-name { display: flex; align-items: center; gap: 8px; margin-top: 0; font-size: 16px; font-weight: 800; }
+.disc--compact .disc-count { margin: 0; padding: 0; }
+.disc--compact .disc-count b { font-size: 15px; margin: 0; color: var(--muted); }
+.disc--compact .disc-sub { grid-column: 1 / -1; font-size: 12px; line-height: 1.5; }
+.disc--compact .disc-main { position: static; padding: 2px 6px; font-size: 9px; clip-path: none; }
+.disc--compact .disc-item a:hover::after { border-bottom-width: 16px; border-left-width: 16px; }
+@media (max-width: 520px) {
+  .disc--compact .disc-item a { min-height: 0; padding: 12px 12px 14px; }
+  .disc--compact .disc-name { font-size: 14px; }
+  .disc--compact .disc-sub { font-size: 11px; }
+}
+
+/* 홈 Music · Visual · Other Works: 한 줄 가로 스크롤 (카드는 탭 페이지와 같은 모양) */
+.grid--row {
+  display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 248px; gap: 24px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  /* 커버 밖으로 튀어나오는 인덱스 태그가 잘리지 않도록 안쪽 여백, 바깥은 음수 여백으로 정렬 유지 */
+  padding: 4px 12px 18px; margin-inline: -12px;
+  scroll-padding-inline: 12px; /* 스냅 기준을 안쪽 여백 안으로 (안 그러면 맨 왼쪽이 12px 밀린 채로 멈춤) */
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.grid--row > .card { scroll-snap-align: start; }
+@media (max-width: 760px) { .grid--row { grid-auto-columns: 172px; gap: 14px; } }
+/* 스크롤 표시: 양 끝 흐림 + 화살표 버튼 (끝에 닿은 쪽은 사라짐) */
+.row-scroll { --row-card: 248px; position: relative; }
+@media (max-width: 760px) { .row-scroll { --row-card: 172px; } }
+.row-scroll .grid--row {
+  --fade-l: 40px; --fade-r: 72px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+.row-scroll.is-start .grid--row { --fade-l: 0px; }
+.row-scroll.is-end .grid--row { --fade-r: 0px; }
+.row-nav {
+  position: absolute; z-index: 3; top: calc(4px + var(--row-card) / 2); translate: 0 -50%;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--line-strong); color: var(--text);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.row-nav[hidden] { display: none; }
+.row-nav:hover { border-color: var(--accent); color: var(--accent-ink); }
+.row-nav svg { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.row-nav--prev { left: -8px; }
+.row-nav--next { right: -8px; }
+@media (max-width: 760px) { .row-nav { width: 36px; height: 36px; } .row-nav--prev { left: -4px; } .row-nav--next { right: -4px; } }
+
+/* 홈 About: 종이 명함 */
+.namecard {
+  position: relative; display: block; max-width: 620px; margin-inline: auto;
+  padding: 26px 32px 28px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line), 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--ease), border-color 0.25s, box-shadow 0.3s;
+}
+.namecard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
+.namecard:hover, .namecard:focus-visible {
+  transform: scale(1.02); border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), 0 16px 32px -16px rgba(0, 0, 0, 0.5);
+}
+.namecard-catch {
+  padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif); font-size: clamp(17px, 2.2vw, 21px); font-weight: 900; line-height: 1.4;
+  letter-spacing: -0.01em; text-align: center; color: var(--accent-ink); word-break: keep-all;
+}
+.namecard-body { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: center; }
+.namecard-photo { display: block; width: 132px; height: 132px; object-fit: cover; border: 1px solid var(--gold-soft); }
+.namecard-yomi { font-size: 12px; color: var(--muted); letter-spacing: 0.12em; line-height: 1.4; }
+.namecard-name { font-size: clamp(22px, 3vw, 28px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.namecard-alias { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+.namecard-mail { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--gold-ink); overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .namecard { padding: 22px 18px 22px; }
+  .namecard-body { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
+  .namecard-photo { width: 88px; height: 88px; }
+}
+
 /*  18. Contact band  */
 .band {
   position: relative; margin-top: 40px; overflow: hidden;
@@ -828,7 +910,6 @@ html.drawer-open .drawer { transform: none; }
 }
 .footer-meta a:hover { color: var(--accent-ink); }
 .footer-copy { color: var(--muted); font-size: 12px; }
-.footer-notice { color: var(--muted); font-size: 11px; opacity: 0.8; }
 .social { display: flex; align-items: center; gap: 6px; margin: 0 0 0 -7px; padding: 0; list-style: none; }
 .social a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--text-2); transition: color .2s, transform .2s; }
 .social a:hover, .social a:focus-visible { color: var(--accent-ink); transform: translateY(-2px); }
@@ -1165,6 +1246,17 @@ a.news-type:hover { background: var(--accent); color: var(--on-accent); }
 }
 .news-thumb { display: block; width: 132px; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); }
 .news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 홈 News: 세로로 낮은 카드 */
+.news-list--home { gap: 10px; }
+.news-card--compact { padding: 14px 22px; gap: 18px; }
+.news-card--compact.has-cover { grid-template-columns: minmax(0, 1fr) 56px; }
+.news-card--compact .news-thumb { width: 56px; }
+.news-card--compact .news-title { margin-top: 10px; font-size: 16px; }
+.news-card--compact .news-pins i { width: 5px; height: 5px; }
+.news-card--compact .news-pins i:nth-child(-n+2) { top: 6px; }
+.news-card--compact .news-pins i:nth-child(n+3) { bottom: 6px; }
+.news-card--compact .news-pins i:nth-child(odd) { left: 6px; }
+.news-card--compact .news-pins i:nth-child(even) { right: 6px; }
 
 .news-detail { padding-top: calc(var(--bar-h) + 32px); padding-bottom: 96px; }
 .news-article {
@@ -1218,4 +1310,10 @@ a.news-type:hover { background: var(--accent); color: var(--on-accent); }
   .news-card.has-cover { grid-template-columns: minmax(0, 1fr) 84px; }
   .news-thumb { width: 84px; }
   .news-title { margin-top: 6px; font-size: 16px; }
+}
+@media (max-width: 560px) { /* 홈 News 카드는 좁은 화면에서도 낮게 유지 */
+  .news-card--compact { padding: 12px 14px; gap: 12px; }
+  .news-card--compact.has-cover { grid-template-columns: minmax(0, 1fr) 48px; }
+  .news-card--compact .news-thumb { width: 48px; }
+  .news-card--compact .news-title { margin-top: 8px; font-size: 14px; }
 }
