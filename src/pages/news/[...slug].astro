@@ -6,6 +6,7 @@ import RelatedCard from '../../components/RelatedCard.astro';
 import { LANGS } from '../../config/site';
 import { getNews, relatedDocs, type News } from '../../lib/news';
 import { withBase } from '../../lib/url';
+import { excerpt } from '../../lib/excerpt';
 
 export async function getStaticPaths() {
   const list = await getNews();
@@ -21,8 +22,10 @@ const d = n.data;
 const { Content } = await render(n.entry);
 const same = (a: string, b: string) => a.trim().normalize() === b.trim().normalize();
 const backHref = withBase('news/');
+/** 검색 결과 · 링크 미리보기 요약: 본문 앞부분 (본문이 비면 사이트 기본 문구) */
+const summary = excerpt(n.entry.body, 150) || undefined;
 ---
-<BaseLayout title={d.title} active="news" image={n.cover ?? undefined}>
+<BaseLayout title={d.title} active="news" description={summary} image={n.cover ?? undefined}>
   <div class="news-detail wrap">
     <nav class="crumb">
       <a href={backHref}>

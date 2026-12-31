@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '../config/site';
 import { getNews } from '../lib/news';
+import { excerpt } from '../lib/excerpt';
 
 /**
  * News RSS 피드 (/rss.xml). 네이버 서치어드바이저 「RSS 제출」, 피드 구독 앱에서 사용.
@@ -8,23 +9,6 @@ import { getNews } from '../lib/news';
  * pin 으로 고정한 소식도 피드에서는 날짜순(최신이 위)으로 나옵니다.
  */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** 마크다운 본문 → 요약용 일반 글자 */
-function excerpt(md = '', max = 200): string {
-  const text = md
-    .replace(/<[^>]+>/g, ' ') // HTML (iframe 등)
-    .replace(/!\[\[[^\]]*\]\]/g, ' ') // Obsidian 이미지
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // 이미지
-    .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, a: string, b?: string) => b ?? a.split('/').pop()!) // [[문서|글자]]
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // [글자](주소)
-    .replace(/https?:\/\/\S+/g, ' ')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^\s*(?:---+|\*\*\*+)\s*$/gm, ' ')
-    .replace(/[*_`>~|]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return text.length > max ? `${text.slice(0, max).trim()}…` : text;
-}
 
 /** 날짜 → RFC 822 (한국 시간 기준) */
 function rfc822(d: { year: number; month: number; day: number; hour: number; minute: number; second: number }): string {
